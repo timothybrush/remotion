@@ -1,5 +1,3 @@
-import {gridlines} from '@remotion/effects/gridlines';
-import {roughenEdges} from '@remotion/effects/roughen-edges';
 import {sphere} from '@remotion/effects/sphere';
 import React, {useMemo} from 'react';
 import {
@@ -14,6 +12,7 @@ import {
 } from 'remotion';
 import {cutoutPaperEffects} from './cutout-paper';
 import {BALLPEN_INK, makeDiscTexture, makeDiscoBallTexture} from './textures';
+import {usePaperGrain} from './use-paper-grain';
 
 type PaperDiscoBallProps = InteractiveTransformProps & {
 	readonly gridOpacity: number | null;
@@ -142,7 +141,11 @@ const PaperDiscoBallInner: React.FC<PaperDiscoBallProps> = ({
 }) => {
 	const frame = useCurrentFrame();
 	const {fps} = useVideoConfig();
-	const texture = useMemo(() => makeDiscoBallTexture(), []);
+	const paperGrain = usePaperGrain();
+	const texture = useMemo(
+		() => makeDiscoBallTexture({paperColor: 'transparent'}),
+		[],
+	);
 
 	const discRadius = Math.round(size * 0.44);
 	const radius = Math.round(discRadius - size * padding);
@@ -180,14 +183,17 @@ const PaperDiscoBallInner: React.FC<PaperDiscoBallProps> = ({
 				height={size}
 				fit="fill"
 				style={{position: 'absolute', inset: 0}}
-				effects={cutoutPaperEffects({
-					gridOpacity,
-					edgeRoughness: null,
-					unit: size / 900,
-					seed: 21,
-					shadow,
-					shadowOpacity,
-				})}
+				effects={[
+					paperGrain({rotation: 0, scrap: null}),
+					...cutoutPaperEffects({
+						gridOpacity,
+						edgeRoughness: null,
+						unit: size / 900,
+						seed: 21,
+						shadow,
+						shadowOpacity,
+					}),
+				]}
 			/>
 			{/* The ballpen drawing, wrapped onto a sphere */}
 			<CanvasImage
@@ -200,6 +206,7 @@ const PaperDiscoBallInner: React.FC<PaperDiscoBallProps> = ({
 				effects={[
 					sphere({
 						radius,
+						render: 'front',
 						rotationX: tilt,
 						rotationY: interpolate(
 							frame,
@@ -209,19 +216,6 @@ const PaperDiscoBallInner: React.FC<PaperDiscoBallProps> = ({
 						),
 						rotationZ: 0,
 						shading: 0,
-					}),
-					// Notebook grid, aligned across the cut-out and the drawing
-					gridlines({
-						gridSize: Math.round(size * 0.05),
-						lineWidth: Math.max(1, size * 0.0016),
-						lineColor: `rgba(42, 59, 85, ${gridOpacity ?? 0.14})`,
-						maskToSourceAlpha: true,
-					}),
-					roughenEdges({
-						amount: 1,
-						border: Math.max(2, size * 0.004),
-						scale: 0.2,
-						seed: 40,
 					}),
 				]}
 			/>

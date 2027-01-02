@@ -18,7 +18,15 @@ import {
 import {ArrowLogo} from './disco-light-show/ArrowLogo';
 import {ArrowLogoRemotion} from './disco-light-show/ArrowLogoRemotion';
 import {BackgroundRemovalScene} from './disco-light-show/BackgroundRemovalScene';
+import {
+	BIRTHDAY_INVITATION_DURATION_IN_FRAMES,
+	BirthdayInvitation,
+} from './disco-light-show/BirthdayInvitation';
 import {BirthdayPartyCompilation} from './disco-light-show/BirthdayPartyCompilation';
+import {
+	BIRTHDAY_POLAROIDS_DURATION_IN_FRAMES,
+	BirthdayPolaroids,
+} from './disco-light-show/BirthdayPolaroids';
 import {ClientSideChad} from './disco-light-show/ClientSideChad';
 import {Clip1} from './disco-light-show/Clip1';
 import {Clip2} from './disco-light-show/Clip2';
@@ -47,6 +55,10 @@ import {ForkDrop} from './disco-light-show/ForkDrop';
 import {ForkSound} from './disco-light-show/ForkSound';
 import {GetThemToDance} from './disco-light-show/GetThemToDance';
 import {HuggingFace} from './disco-light-show/HuggingFace';
+import {
+	LAPTOP_CONTROLS_LIGHT_DURATION_IN_FRAMES,
+	LaptopControlsLight,
+} from './disco-light-show/LaptopControlsLight';
 import {AnimateTheLights} from './disco-light-show/lights/AnimateTheLights';
 import {LightsFootage} from './disco-light-show/lights/LightsFootage';
 import {LIGHTS_DURATION_IN_FRAMES} from './disco-light-show/lights/voiceover';
@@ -84,6 +96,11 @@ import {TextBehindVideoSeriesFirst20s} from './disco-light-show/TextBehindVideoS
 import {TextBehindVideoStack} from './disco-light-show/TextBehindVideoStack';
 import {VibeCoded} from './disco-light-show/VibeCoded';
 import {
+	VIBE_EDIT_POST_DURATION_IN_FRAMES,
+	VibeEditPost,
+} from './disco-light-show/VibeEditPost';
+import {DiscoLightShowVoiceover} from './disco-light-show/voiceover/DiscoLightShowVoiceover';
+import {
 	FIRST_CUSTOMER_CHART_DURATION_IN_FRAMES,
 	FirstCustomerChart,
 } from './how-can-remotion-be-free/FirstCustomerChart';
@@ -107,6 +124,15 @@ import {
 	PaperDiscoBallNoShadowLayer,
 } from './paper-disco/Layers';
 import {
+	calculatePaperDiscoMetadata,
+	paperDiscoSchema,
+} from './paper-disco/layout';
+import {
+	PAPER_DISCO_INTRO_DURATION_IN_FRAMES,
+	PaperDiscoIntro,
+} from './paper-disco/PaperDiscoIntro';
+import {PaperDiscoJonnys} from './paper-disco/PaperDiscoJonnys';
+import {
 	PAPER_DISCO_SHOW_DURATION_IN_FRAMES,
 	PaperDiscoShow,
 } from './paper-disco/PaperDiscoShow';
@@ -114,6 +140,10 @@ import {
 	PAPER_DISCO_STING_DURATION_IN_FRAMES,
 	PaperDiscoSting,
 } from './paper-disco/PaperDiscoSting';
+import {
+	YEAR_THROWBACK_DURATION_IN_FRAMES,
+	YearThrowback,
+} from './paper-disco/YearThrowback';
 import {RemotionRoot as PlaneSightRoot} from './plane-sight/Root';
 import {RemotionRoot as RollerSkisNewRoot} from './roller-skis-new/Root';
 import {RemotionRoot as RollerSkisRoot} from './roller-skis/Root';
@@ -157,6 +187,46 @@ export const RemotionRoot: React.FC = () => {
 				/>
 			</Folder>
 			<Folder name="DiscoLightShow">
+				<Composition
+					id="DiscoLightShowVoiceover"
+					component={DiscoLightShowVoiceover}
+					durationInFrames={2306}
+					fps={30}
+					width={1920}
+					height={1080}
+				/>
+				<Composition
+					id="BirthdayInvitation"
+					component={BirthdayInvitation}
+					durationInFrames={BIRTHDAY_INVITATION_DURATION_IN_FRAMES}
+					fps={30}
+					width={1920}
+					height={1080}
+				/>
+				<Composition
+					id="VibeEditPost"
+					component={VibeEditPost}
+					durationInFrames={VIBE_EDIT_POST_DURATION_IN_FRAMES}
+					fps={30}
+					width={1920}
+					height={1080}
+				/>
+				<Composition
+					id="LaptopControlsLight"
+					component={LaptopControlsLight}
+					durationInFrames={LAPTOP_CONTROLS_LIGHT_DURATION_IN_FRAMES}
+					fps={30}
+					width={1920}
+					height={1080}
+				/>
+				<Composition
+					id="BirthdayPolaroids"
+					component={BirthdayPolaroids}
+					durationInFrames={BIRTHDAY_POLAROIDS_DURATION_IN_FRAMES}
+					fps={30}
+					width={1920}
+					height={1080}
+				/>
 				<SetupReviewCompositions />
 				<MyComposition />
 				<Folder name="AnimatingTheLights">
@@ -643,7 +713,37 @@ export const RemotionRoot: React.FC = () => {
 			</Folder>
 			<Folder name="PaperDisco">
 				<Composition
+					id="YearThrowback"
+					component={YearThrowback}
+					durationInFrames={YEAR_THROWBACK_DURATION_IN_FRAMES}
+					fps={30}
+					width={1920}
+					height={1080}
+				/>
+				<Composition
+					id="PaperDiscoIntro"
+					component={PaperDiscoIntro}
+					durationInFrames={PAPER_DISCO_INTRO_DURATION_IN_FRAMES}
+					fps={30}
+					width={1920}
+					height={1080}
+				/>
+				<Composition
+					id="PaperDiscoJonnys"
+					schema={paperDiscoSchema}
+					defaultProps={{widescreen: true}}
+					calculateMetadata={calculatePaperDiscoMetadata}
+					component={PaperDiscoJonnys}
+					durationInFrames={120}
+					fps={30}
+					width={1080}
+					height={1920}
+				/>
+				<Composition
 					id="PaperDiscoSting"
+					schema={paperDiscoSchema}
+					defaultProps={{widescreen: false}}
+					calculateMetadata={calculatePaperDiscoMetadata}
 					component={PaperDiscoSting}
 					durationInFrames={PAPER_DISCO_STING_DURATION_IN_FRAMES}
 					fps={30}
@@ -652,6 +752,9 @@ export const RemotionRoot: React.FC = () => {
 				/>
 				<Composition
 					id="PaperDiscoShow"
+					schema={paperDiscoSchema}
+					defaultProps={{widescreen: true}}
+					calculateMetadata={calculatePaperDiscoMetadata}
 					component={PaperDiscoShow}
 					durationInFrames={PAPER_DISCO_SHOW_DURATION_IN_FRAMES}
 					fps={30}
@@ -660,6 +763,9 @@ export const RemotionRoot: React.FC = () => {
 				/>
 				<Composition
 					id="PaperDiscoBall"
+					schema={paperDiscoSchema}
+					defaultProps={{widescreen: false}}
+					calculateMetadata={calculatePaperDiscoMetadata}
 					component={PaperDiscoBallLayer}
 					durationInFrames={300}
 					fps={30}
@@ -668,6 +774,9 @@ export const RemotionRoot: React.FC = () => {
 				/>
 				<Composition
 					id="PaperDiscoBallNoShadow"
+					schema={paperDiscoSchema}
+					defaultProps={{widescreen: false}}
+					calculateMetadata={calculatePaperDiscoMetadata}
 					component={PaperDiscoBallNoShadowLayer}
 					durationInFrames={300}
 					fps={30}
@@ -676,6 +785,9 @@ export const RemotionRoot: React.FC = () => {
 				/>
 				<Composition
 					id="PaperNeonRays"
+					schema={paperDiscoSchema}
+					defaultProps={{widescreen: false}}
+					calculateMetadata={calculatePaperDiscoMetadata}
 					component={NeonRaysLayer}
 					durationInFrames={300}
 					fps={30}
@@ -684,6 +796,9 @@ export const RemotionRoot: React.FC = () => {
 				/>
 				<Composition
 					id="PaperNotebookPage"
+					schema={paperDiscoSchema}
+					defaultProps={{widescreen: false}}
+					calculateMetadata={calculatePaperDiscoMetadata}
 					component={NotebookPageLayer}
 					durationInFrames={300}
 					fps={30}

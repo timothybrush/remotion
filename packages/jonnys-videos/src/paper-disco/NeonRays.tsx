@@ -1,6 +1,5 @@
 import {dropShadow} from '@remotion/effects/drop-shadow';
 import {gridlines} from '@remotion/effects/gridlines';
-import {paper} from '@remotion/effects/paper';
 import {roughenEdges} from '@remotion/effects/roughen-edges';
 import React from 'react';
 import {
@@ -13,23 +12,23 @@ import {
 	type InteractiveTransformProps,
 	type InteractivitySchema,
 } from 'remotion';
+import {PAPER_DISCO_CYAN} from './textures';
+import {usePaperGrain} from './use-paper-grain';
 
 // Shared palette, tuned to read on white paper
 export const PALETTE = {
-	magenta: '#ff1493',
 	gold: '#ffb400',
 	violet: '#7a2bff',
 	cyan: '#00c8ff',
 	ink: '#16161d',
 };
 
-// Stabilo highlighter pink and blue, alternating
-export const STABILO_PINK = '#ff4f9a';
+// Highlighter cyan and blue, alternating
 export const STABILO_BLUE = '#17a9ec';
-export const NEON_COLORS_DARK = [STABILO_PINK, STABILO_BLUE];
+export const NEON_COLORS_DARK = [PAPER_DISCO_CYAN, STABILO_BLUE];
 // 4 colors so 8 (or 12, 16) rays cycle evenly
 export const NEON_COLORS_LIGHT = [
-	PALETTE.magenta,
+	PAPER_DISCO_CYAN,
 	PALETTE.gold,
 	PALETTE.violet,
 	PALETTE.cyan,
@@ -198,6 +197,7 @@ const NeonRaysInner: React.FC<NeonRaysProps> = ({
 }) => {
 	const frame = useCurrentFrame();
 	const config = useVideoConfig();
+	const paperGrain = usePaperGrain();
 	const width = widthProp ?? config.width;
 	const height = heightProp ?? config.height;
 	const step = Math.floor(frame / posterize);
@@ -292,21 +292,7 @@ const NeonRaysInner: React.FC<NeonRaysProps> = ({
 					opacity: rayOpacity,
 				}}
 				effects={[
-					paper({
-						amount: 0.35,
-						colorFront: '#ececf0',
-						colorBack: '#ffffff',
-						contrast: 0.1,
-						roughness: 0.1,
-						fiber: 0.15,
-						fiberSize: 0.2,
-						crumples: 0.1,
-						crumpleSize: 0.4,
-						folds: 0.1,
-						foldCount: 2,
-						drops: 0,
-						seed: 5,
-					}),
+					paperGrain({rotation, scrap: null}),
 					// Notebook grid printed on the tissue, turning with the rays
 					gridlines({
 						gridSize: 46,

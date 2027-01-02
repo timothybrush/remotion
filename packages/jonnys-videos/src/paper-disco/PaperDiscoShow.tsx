@@ -7,31 +7,32 @@ import {
 	interpolate,
 	useCurrentFrame,
 } from 'remotion';
-import {asset} from '../disco-light-show/assets';
+import {usePaperDiscoLayout} from './layout';
 import {NeonRays} from './NeonRays';
 import {PaperDiscoBall} from './PaperDiscoBall';
+import {CHARCOAL_PAPER_URL} from './textures';
 
 export const PAPER_DISCO_SHOW_DURATION_IN_FRAMES = 300;
 
 // Everything paper moves "on threes" (10 poses per second)
 const P = 3;
-const BALL_X = 540;
-const BALL_Y = 860;
-const BALL_SIZE = 900;
 
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 
 export const PaperDiscoShow: React.FC = () => {
 	const frame = useCurrentFrame();
+	const {width, height, ballSize, rayLength} = usePaperDiscoLayout();
+	const centerX = width / 2;
+	const centerY = (height * 860) / 1920;
 
 	return (
 		<AbsoluteFill style={{backgroundColor: '#1c1c20', overflow: 'hidden'}}>
 			{/* 1. Paper background */}
 			<CanvasImage
 				name="Paper background"
-				src={asset('paper-texture-dark-2566e6c4f4cc.jpg')}
-				width={1080}
-				height={1920}
+				src={CHARCOAL_PAPER_URL}
+				width={width}
+				height={height}
 				fit="cover"
 				style={{position: 'absolute'}}
 			/>
@@ -40,9 +41,9 @@ export const PaperDiscoShow: React.FC = () => {
 			<NeonRays
 				gridOpacity={0.4}
 				name="Neon rays"
-				centerX={BALL_X}
-				centerY={BALL_Y}
-				length={1500}
+				centerX={centerX}
+				centerY={centerY}
+				length={rayLength}
 				rays={8}
 				theme="dark"
 				posterize={P}
@@ -63,7 +64,7 @@ export const PaperDiscoShow: React.FC = () => {
 				style={{
 					position: 'absolute',
 					inset: 0,
-					transformOrigin: `${BALL_X}px ${BALL_Y}px`,
+					transformOrigin: `${centerX}px ${centerY}px`,
 					scale: interpolate(frame, [0, 33], [0, 1], {
 						...clamp,
 						posterize: P,
@@ -74,15 +75,15 @@ export const PaperDiscoShow: React.FC = () => {
 				<PaperDiscoBall
 					gridOpacity={0.4}
 					name="Paper disco ball"
-					size={BALL_SIZE}
+					size={ballSize}
 					posterize={P}
 					revolutionsPerSecond={0.08}
 					shadow
 					shadowOpacity={0.6}
 					style={{
 						position: 'absolute',
-						left: BALL_X - BALL_SIZE / 2,
-						top: BALL_Y - BALL_SIZE / 2,
+						left: centerX - ballSize / 2,
+						top: centerY - ballSize / 2,
 					}}
 				/>
 			</Interactive.Div>

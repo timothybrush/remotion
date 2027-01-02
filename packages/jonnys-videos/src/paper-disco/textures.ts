@@ -6,6 +6,12 @@ const toDataUrl = (svg: string) =>
 // Black ballpoint on white paper (the paper cut-outs sit on a dark background)
 export const BALLPEN_INK = '#17171a';
 export const CUTOUT_PAPER = '#ffffff';
+export const PAPER_DISCO_CYAN = '#00eeee';
+
+export const CHARCOAL_PAPER_URL =
+	'https://remotion.media/jonnys-videos/paper-disco/charcoal-paper-c79448505ee2.png';
+export const PAPER_SURFACE_URL =
+	'https://remotion.media/jonnys-videos/paper-disco/paper-surface-fa16cffca40e.png';
 
 const wobblyLine = (
 	x1: number,
@@ -93,7 +99,7 @@ export const makeDiscTexture = (
 };
 
 /**
- * Lined notebook paper with a red margin and punched holes.
+ * Lined notebook paper with a cyan margin and punched holes.
  * The holes are real transparency, so whatever is underneath shows through.
  */
 export const makeNotebookTexture = ({
@@ -142,7 +148,7 @@ export const makeNotebookTexture = ({
 <g mask="url(#holes)">
 <rect width="${width}" height="${height}" fill="${CUTOUT_PAPER}"/>
 <g stroke="#a9cdf0" stroke-width="2" opacity="0.8">${lines.join('')}</g>
-<line x1="${margin}" y1="0" x2="${margin}" y2="${height}" stroke="#f19a9a" stroke-width="2.5"/>
+<line x1="${margin}" y1="0" x2="${margin}" y2="${height}" stroke="${PAPER_DISCO_CYAN}" stroke-opacity="0.48" stroke-width="2.5"/>
 </g>
 </svg>`;
 	return toDataUrl(svg);
