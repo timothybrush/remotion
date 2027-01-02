@@ -1,5 +1,11 @@
 import {Audio, Video} from '@remotion/media';
-import {Interactive, interpolate, Track, useCurrentFrame} from 'remotion';
+import {
+	Interactive,
+	interpolate,
+	Track,
+	useCurrentFrame,
+	Marker,
+} from 'remotion';
 import {ORIGINAL_SHOW_AUDIO_URL, RERECORDING_VIDEO_URL} from './assets';
 
 const DiscoLightShowRerecordingInner: React.FC = () => {
@@ -45,6 +51,7 @@ const DiscoLightShowRerecordingInner: React.FC = () => {
 					durationInFrames={133887}
 				/>
 			</Track>
+			<Marker from={138641} durationInFrames={174} />
 		</>
 	);
 };

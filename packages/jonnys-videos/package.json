@@ -24,13 +24,15 @@
 		"@remotion/layout-utils": "workspace:*",
 		"@remotion/media": "workspace:*",
 		"@remotion/media-utils": "workspace:*",
+		"@remotion/motion-blur": "workspace:*",
 		"@remotion/noise": "workspace:*",
 		"@remotion/shapes": "workspace:*",
 		"@remotion/transitions": "workspace:*",
 		"react": "catalog:",
 		"react-dom": "catalog:",
 		"remotion": "workspace:*",
-		"three": "catalog:"
+		"three": "catalog:",
+		"zod": "catalog:"
 	},
 	"devDependencies": {
 		"@remotion/eslint-config-flat": "workspace:*",

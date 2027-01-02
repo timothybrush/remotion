@@ -3,6 +3,7 @@ import {getWaveformPortion, useAudioData} from '@remotion/media-utils';
 import type {ReactNode} from 'react';
 import {Children, isValidElement, useMemo} from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
+import './fonts/mona-sans.css';
 
 const accent = '#d8fa62';
 const twoDigits = (n: number) => String(n).padStart(2, '0');
@@ -82,7 +83,7 @@ export const VoiceoverPreview = ({clips}: {clips: ReactNode}) => {
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'space-between',
-		fontFamily: 'Menlo,monospace',
+		fontVariantNumeric: 'tabular-nums',
 		fontSize: 34,
 		letterSpacing: 1.5,
 	} as const;
@@ -95,8 +96,10 @@ export const VoiceoverPreview = ({clips}: {clips: ReactNode}) => {
 				padding: '82px 120px',
 				backgroundColor: '#101118',
 				color: '#f5f4ee',
-				fontFamily: 'Helvetica Neue,Arial,sans-serif',
+				fontFamily: '"Mona Sans", sans-serif',
+				fontWeight: 900,
 			}}
+			hidden
 		>
 			<div style={line}>
 				<div style={{display: 'flex', alignItems: 'center', gap: 24}}>
@@ -128,7 +131,6 @@ export const VoiceoverPreview = ({clips}: {clips: ReactNode}) => {
 									: text.length > 65
 										? 111
 										: 134,
-						fontWeight: 600,
 						lineHeight: 1.075,
 						letterSpacing: '-0.046em',
 						textWrap: 'balance',

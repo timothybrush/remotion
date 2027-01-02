@@ -33,7 +33,7 @@ bunx remotion render
 
 ## Disco Light Show voiceover
 
-Open **DiscoLightShow → DiscoLightShowVoiceover** in Studio to edit the 74.1-second
+Open **DiscoLightShow → DiscoLightShowVoiceover** in Studio to edit the 76.9-second
 intro. Each sentence is a separate clip on the Voiceover track. The 12 edited
 WAVs load from `remotion.media`. The script and waveform are visible only in
 Studio, so you can add visuals without including the preview in the render.
